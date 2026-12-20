@@ -7912,6 +7912,13 @@ ${classes.join("\u3001")}
         \u6E2C\u9A57\u9078\u64C7\u984C: "quiz",
         \u9078\u64C7\u984C: "quiz",
         \u55AE\u9078\u984C: "quiz",
+        multi: "quiz",
+        multiple: "quiz",
+        \u591A\u9078: "quiz",
+        \u591A\u9078\u984C: "quiz",
+        \u8907\u9078: "quiz",
+        \u8907\u9078\u984C: "quiz",
+        \u591A\u91CD\u9078\u64C7\u984C: "quiz",
         tf: "tf",
         \u662F\u975E\u984C: "tf",
         \u662F\u975E: "tf",
@@ -8087,7 +8094,8 @@ ${classes.join("\u3001")}
           if (Array.isArray(ans) && ans.length > 1) multi = ans.map(toIdx);
           else if (typeof ans === "string" && /^[A-Ja-j](\s*[,，、\s]?\s*[A-Ja-j])+$/.test(ans.trim())) multi = ans.toUpperCase().replace(/[^A-J]/g, "").split("").map((x) => LETTERS.indexOf(x));
           else if (Array.isArray(ans) && ans.length === 1) c = toIdx(ans[0]);
-          if (multi || pick(o, ["multi", "\u8907\u9078"]) === true) {
+          const wantMulti = pick(o, ["multi", "\u8907\u9078", "\u591A\u9078"]) === true || /^(multi|multiple|多選|多選題|複選|複選題|多重選擇題)$/i.test(rawType) || /[（(【\[]\s*(多選|複選)/.test(question);
+          if (multi || wantMulti) {
             const cs = [...new Set((multi || [c]).filter((x) => x >= 0 && x < opts.length))].sort((a, b) => a - b);
             if (!cs.length) errors.push('\u627E\u4E0D\u5230\u6B63\u78BA\u7B54\u6848\uFF08\u8907\u9078\u984C answer \u8ACB\u586B "AC" \u6216 ["A","C"]\uFF09');
             cfg.multi = true;
